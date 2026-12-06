@@ -19,7 +19,7 @@
 const photos = [
   {
     src: '/aeshu_birthday/photos/01-cafe-date.jpg',
-    caption: "café date + that lil 'love u' 🥹☕",
+    caption: "watched krishna's love story, sitting next to mine 🦚💛",
     date: 'our café date',
   },
   {
@@ -34,7 +34,7 @@ const photos = [
   },
   {
     src: '/aeshu_birthday/photos/04-scooty-ride.jpg',
-    caption: 'u, me n a random scooty ride 🛵💨',
+    caption: "my bday, mahadev's blessings n u by my side 🔱🛵",
     date: 'scooty diaries',
   },
   {
