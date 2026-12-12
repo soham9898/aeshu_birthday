@@ -19,7 +19,7 @@
 //                  Leave it '' to hide it.
 // ─────────────────────────────────────────────────────
 
-export const GIFT_CLUE = 'check under ur pillow 🛏️';
+export const GIFT_CLUE = 'check inside my bag 👜'; // e.g. 'check under ur pillow 🛏️'
 
 export const GIFT_NOTE = 'go go go 🏃‍♀️ … n come back here once u find it 💛';
 
