@@ -12,6 +12,8 @@ import { MUSIC_SRC, MUSIC_VOLUME } from '../music.js';
 //     start a lil LATER (e.g. once the mic hears her blow).
 //     Browsers only allow sound that a tap started, so this
 //     quietly warms the song up without making a sound.
+//   • duckMusic(true / false) — lowers the song while your voice
+//     note plays, then brings it back up.
 //   • <MusicToggle /> — a small 🔊/🔇 button fixed in the
 //     corner (rendered once in App). It stays hidden until
 //     the music actually starts, and disappears entirely if
@@ -23,6 +25,13 @@ import { MUSIC_SRC, MUSIC_VOLUME } from '../music.js';
 
 let audio = null;
 let fadeTimer = null;
+
+const FADE_STEPS = 20;
+const DUCKED = 0.15; // how much of the song is left under your voice
+
+let canFade = true; // iPhones don't let websites change the volume
+let ducked = false;
+let resumeAfter = false; // (iPhones) paused for the voice note, play it again after
 
 const state = { started: false, playing: false, failed: false };
 const listeners = new Set();
@@ -40,9 +49,38 @@ function createAudio() {
   audio = new Audio(MUSIC_SRC);
   audio.loop = true;
   audio.volume = 0;
+  canFade = audio.volume === 0;
   // Missing / unplayable file → give up quietly (toggle stays hidden).
   audio.addEventListener('error', fail);
   return audio;
+}
+
+// Glide to the right volume instead of jumping there.
+function fade(ms) {
+  clearInterval(fadeTimer);
+  const from = audio.volume;
+  const to = MUSIC_VOLUME * (ducked ? DUCKED : 1);
+  let step = 0;
+  fadeTimer = setInterval(() => {
+    step += 1;
+    audio.volume = Math.min(1, Math.max(0, from + ((to - from) * step) / FADE_STEPS));
+    if (step >= FADE_STEPS) clearInterval(fadeTimer);
+  }, ms / FADE_STEPS);
+}
+
+export function duckMusic(on) {
+  if (on === ducked) return;
+  ducked = on;
+  if (!audio || !state.started || state.failed) return;
+  if (canFade) {
+    fade(on ? 400 : 1500);
+  } else if (on) {
+    resumeAfter = !audio.paused;
+    audio.pause();
+  } else if (resumeAfter) {
+    resumeAfter = false;
+    audio.play().catch(() => {});
+  }
 }
 
 export function primeMusic() {
@@ -68,12 +106,7 @@ export function startMusic() {
       state.playing = true;
       emit();
       // Fade in softly over ~2 seconds instead of blasting at once.
-      const step = MUSIC_VOLUME / 20;
-      fadeTimer = setInterval(() => {
-        if (!audio) return clearInterval(fadeTimer);
-        audio.volume = Math.min(MUSIC_VOLUME, audio.volume + step);
-        if (audio.volume >= MUSIC_VOLUME) clearInterval(fadeTimer);
-      }, 100);
+      fade(2000);
     })
     .catch(fail);
 

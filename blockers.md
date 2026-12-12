@@ -26,6 +26,13 @@ Work top to bottom. 🔴 means the site is wrong or broken without it.
 - [x] **Quiz answers confirmed.** Q1, the first date, is now _taksh galaxy
       mall 🛍️_. Q2, who said "i luv u" first, is Soham.
 
+- [ ] ⏳ **Set the birthday date back.** `BIRTHDAY_DATE` is `2026-01-18` right
+      now, which skips the countdown. Change it to `2027-01-18T00:00:00`
+      (`src/components/CountdownScreen.jsx:7`) before deploying.
+- [ ] ⏳ **Is the gift in ur bag or under her pillow?** `src/gift.js` now says
+      _"check inside my bag 👜"_, but the notes here (and section 7) still say
+      pillow. Make sure the card matches the real place.
+
 ## 🟡 2. Content only you can finalize
 
 - [ ] ⏳ **PENDING: voice note.** Record ~30 s, save it as
@@ -37,6 +44,12 @@ Work top to bottom. 🔴 means the site is wrong or broken without it.
       `kris → karis`, and removed the repeated _"maari saathe rehjo"_.
 - [x] The two lines under the cake and the heartbeat line are kept.
 - [x] Gift hint photo skipped (`GIFT_PHOTO = ''`).
+- [x] **4 new chapters** (12 Dec 2026): the 7 golden letters (**FOREVER**),
+      "us, wrapped", the mehndi game and aeki beki. Their words are in
+      `src/letters.js`, `src/wrapped.js`, `src/mehndi.js` and `src/aekibeki.js`.
+- [ ] _(Optional)_ **Snapchat streak.** Put the number in `SNAP_STREAK` and the
+      date you checked it in `SNAP_STREAK_CHECKED_ON` (`src/wrapped.js`). At `0`
+      that line stays hidden.
 
 ## 🔒 3. Privacy
 
@@ -68,13 +81,17 @@ Work top to bottom. 🔴 means the site is wrong or broken without it.
       **set it back to `2027-01-18T00:00:00`** and redeploy.
 - [ ] Do the whole flow once on the **live URL** on a phone (~390 px wide):
       gate (type `1 may`) → countdown → blow the candles (allow the mic) →
-      song starts → gallery → quiz → letter → reasons → 7 pheras + heartbeat
-      hold (it should vibrate) → scratch card → finale + voice note →
-      "Replay our day".
+      song starts → gallery → quiz → us, wrapped → letter → reasons →
+      mehndi (find ur name) → 7 pheras + heartbeat hold (it should vibrate) →
+      aeki beki → scratch card → FOREVER → finale + voice note (the song
+      should go quiet under it) → "Replay our day".
+- [ ] Reload the page halfway once. It should say "welcome backkk" and keep
+      the golden letters.
 - [ ] Open the link in a fresh incognito tab and check that the gate appears.
       An unlock is remembered for that tab only.
-- [ ] Send the link to yourself on WhatsApp and check how the preview looks
-      (title _"happyyy birthday aeshuuu 💛"_, no preview image).
+- [ ] Send the **live** link to yourself on WhatsApp / Snapchat and check the
+      preview: a golden heart lock n _"for ur eyes only… 🤫"_. (The address
+      itself still has the word "birthday" in it.)
 
 ## 🎁 7. The night itself (17 → 18 Jan)
 

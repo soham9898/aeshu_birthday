@@ -66,7 +66,7 @@ export default function ReasonsScreen({ onNext }) {
               : 'border-blush/40 bg-blush/10 text-blush hover:bg-blush/20'
           }`}
         >
-          {allShown ? 'i made u some promises 🤞 →' : 'one more reason 👉💛'}
+          {allShown ? 'now… give me ur hand 🤲 →' : 'one more reason 👉💛'}
         </button>
       )}
 
@@ -75,7 +75,7 @@ export default function ReasonsScreen({ onNext }) {
           onClick={onNext}
           className="animate-soft-glow mt-4 rounded-full border border-gold/40 bg-gold/10 px-7 py-3 font-sans text-base font-semibold text-gold active:scale-95"
         >
-          i made u some promises 🤞 →
+          now… give me ur hand 🤲 →
         </button>
       )}
 

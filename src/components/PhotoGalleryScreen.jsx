@@ -1,10 +1,15 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useContext } from 'react';
 import photos from '../photos.js';
 import quiz from '../quiz.js';
 import CineText from './CineText.jsx';
+import { HiddenLetter, LetterContext } from './LetterHunt.jsx';
+import { getProgress, saveProgress } from '../progress.js';
 
 // How many cards are visible in the stack at once (top card + peeks behind it).
 const VISIBLE = 3;
+
+// ✨ A golden letter is stuck to this photo (0 = the first one).
+const LETTER_PHOTO = Math.min(8, photos.length - 1);
 
 // A single polaroid photo. Shows the image in its ORIGINAL aspect ratio
 // (never cropped), inside a white polaroid frame with a handwritten caption.
@@ -63,10 +68,14 @@ function Polaroid({ src, caption, date, isTop, revealed }) {
 }
 
 export default function PhotoGalleryScreen({ onNext }) {
-  const [current, setCurrent] = useState(0);
+  // (Picks up at the same photo if her phone reloaded the page.)
+  const [current, setCurrent] = useState(() =>
+    Math.max(0, Math.min(getProgress().photo ?? 0, photos.length - 1))
+  );
   const [revealed, setRevealed] = useState(false);
   const [exiting, setExiting] = useState(false);
   const revealedAt = useRef(0);
+  const { found } = useContext(LetterContext);
 
   const total = photos.length;
   const isLastRemaining = current >= total - 1;
@@ -88,15 +97,20 @@ export default function PhotoGalleryScreen({ onNext }) {
       if (current >= total - 1) {
         onNext();
       } else {
-        setCurrent((c) => c + 1);
+        setCurrent(current + 1);
+        saveProgress({ photo: current + 1 });
         setRevealed(false);
         setExiting(false);
       }
     }, 750);
   };
 
+  const shinyHere = current === LETTER_PHOTO && !found.includes('gallery');
+
   const hint = !revealed
     ? 'tap the pic to reveal it 👀'
+    : shinyHere
+    ? 'wait… smth shiny is stuck on this one\u00a0👀✨'
     : isLastRemaining
     ? quiz.length > 0
       ? "one last memory… then let's see how well u remember em 🤓"
@@ -191,7 +205,10 @@ export default function PhotoGalleryScreen({ onNext }) {
                   opacity: 1 - depth * 0.28,
                 }}
               >
-                <div className={isTop ? (exiting ? 'deck-exit' : 'deck-anim') : ''}>
+                <div className={`relative ${isTop ? (exiting ? 'deck-exit' : 'deck-anim') : ''}`}>
+                  {isTop && revealed && idx === LETTER_PHOTO && (
+                    <HiddenLetter spot="gallery" className="-right-4 -top-4" delay={1} />
+                  )}
                   <Polaroid
                     src={photos[idx].src}
                     caption={photos[idx].caption}

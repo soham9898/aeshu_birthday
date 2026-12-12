@@ -1,6 +1,8 @@
-import { useState, useRef, useLayoutEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useMemo } from 'react';
 import { GIFT_CLUE, GIFT_NOTE, GIFT_PHOTO } from '../gift.js';
 import CineText from './CineText.jsx';
+import { HiddenLetter } from './LetterHunt.jsx';
+import { getProgress, saveProgress } from '../progress.js';
 
 // ─────────────────────────────────────────────────────
 // One lil secret 🎁🤫 — the screen turns into something real.
@@ -55,7 +57,9 @@ function paintFoil(ctx, w, h, dpr) {
 export default function GiftRevealScreen({ onNext }) {
   const [touched, setTouched] = useState(false);
   const [scratched, setScratched] = useState(0); // 0–1
-  const [revealed, setRevealed] = useState(false);
+  // (Still scratched if her phone reloaded the page while she was off
+  // looking for the gift.)
+  const [revealed, setRevealed] = useState(() => Boolean(getProgress().giftRevealed));
   const [photoOk, setPhotoOk] = useState(Boolean(GIFT_PHOTO));
 
   const canvasRef = useRef(null);
@@ -82,6 +86,10 @@ export default function GiftRevealScreen({ onNext }) {
     ctx.lineJoin = 'round';
     ctxRef.current = ctx;
   }, []);
+
+  useEffect(() => {
+    if (revealed) saveProgress({ giftRevealed: true });
+  }, [revealed]);
 
   // Screen position → canvas pixels (the card may be scaled by an animation).
   const toCanvas = (e) => {
@@ -216,6 +224,9 @@ export default function GiftRevealScreen({ onNext }) {
             />
             {!touched && !revealed && <span className="scratch-sheen" aria-hidden="true" />}
           </div>
+
+          {/* ✨ The last golden letter was under there too */}
+          {revealed && <HiddenLetter spot="gift" className="-right-3 -top-5" delay={2.6} />}
 
           {/* ✨ The gold melts away in a flash of light */}
           {revealed && (

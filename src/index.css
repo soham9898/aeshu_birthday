@@ -1285,6 +1285,901 @@ button,
   to { transform: translateY(-100%); }
 }
 
+/* ═══════════════════════════════════════════════════════
+   ✨ THE 7 GOLDEN LETTERS
+   The hidden tiles, the moment she finds one, the tray in the
+   corner, and the scene where they spell the word.
+   ═══════════════════════════════════════════════════════ */
+
+/* One golden tile — used everywhere a letter appears */
+.gold-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #5c380a;
+  text-shadow: 0 1px 0 rgba(255, 250, 220, 0.7);
+  background: linear-gradient(140deg, #fff3bf 0%, #f5c842 42%, #d99a24 78%, #f3cf63 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 250, 225, 0.75),
+    inset 0 -3px 5px rgba(140, 80, 10, 0.35);
+}
+
+/* ── Hidden somewhere in a scene, glinting until she notices ── */
+.hidden-letter {
+  position: absolute;
+  z-index: 40;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: letter-appear 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes letter-appear {
+  from {
+    visibility: hidden; /* can't be tapped before it shows up */
+    opacity: 0;
+    transform: translateY(22px) scale(0.3) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* A soft halo, so it catches her eye without giving everything away */
+.hidden-letter::before {
+  content: '';
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.75), rgba(245, 200, 66, 0.2) 45%, transparent 68%);
+  animation: halo 2s ease-in-out infinite;
+}
+@keyframes halo {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.hidden-letter__tile {
+  position: relative;
+  overflow: hidden;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: 0.35rem;
+  font-size: 1.3rem;
+  animation: letter-bob 2.6s ease-in-out infinite;
+}
+@keyframes letter-bob {
+  0%, 100% { transform: translateY(2px) rotate(-7deg); }
+  50% { transform: translateY(-4px) rotate(6deg); }
+}
+.hidden-letter__tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.9) 50%, transparent 68%);
+  transform: translateX(-100%);
+  animation: foil-sheen 2.4s ease-in-out infinite;
+}
+
+/* ── The moment she finds one ── */
+.found-backdrop {
+  background: radial-gradient(circle at 50% 46%, rgba(40, 20, 12, 0.9), rgba(5, 2, 4, 0.96) 70%);
+  animation: fade-only 0.35s ease both;
+  transition: opacity 0.75s ease;
+}
+.found-backdrop--gone {
+  animation: none;
+  opacity: 0;
+}
+.found-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30rem;
+  height: 30rem;
+  margin: -15rem 0 0 -15rem;
+  pointer-events: none;
+  background: repeating-conic-gradient(rgba(245, 200, 66, 0.2) 0deg 9deg, transparent 9deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 66%);
+  mask-image: radial-gradient(circle, #000 12%, transparent 66%);
+  animation:
+    fade-only 1.2s ease 0.5s both,
+    rays-turn 26s linear infinite;
+}
+@keyframes rays-turn {
+  to { rotate: 360deg; }
+}
+.found-tile {
+  position: relative;
+  width: 7.5rem;
+  height: 7.5rem;
+  perspective: 700px;
+}
+.found-tile__flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: tile-flip 1.25s cubic-bezier(0.3, 0.9, 0.35, 1) 0.15s both;
+}
+@keyframes tile-flip {
+  0% { transform: scale(0.3) rotateY(0deg); }
+  35% { transform: scale(1.12) rotateY(0deg); }
+  100% { transform: scale(1) rotateY(180deg); }
+}
+.found-tile__face {
+  position: absolute;
+  inset: 0;
+  font-size: 4.4rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.found-tile__face--front {
+  transform: rotateY(180deg);
+}
+
+/* ── The tray: 7 lil slots in the bottom-left corner ── */
+.letter-tray {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Keeps the bottom of a scene clear of the tray. "us, wrapped" fills
+   the whole screen and leaves its own space. */
+.tray-room > section:not(.wrap-scene) {
+  padding-bottom: 5.5rem;
+}
+.letter-tray--on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.letter-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 22%;
+  font-size: 0.85rem;
+  border: 1px dashed rgba(245, 200, 66, 0.35);
+}
+.letter-slot--in {
+  border: 0;
+  animation: slot-pop 0.6s cubic-bezier(0.22, 1.5, 0.36, 1) both;
+}
+@keyframes slot-pop {
+  0% { transform: scale(1.7); }
+  100% { transform: none; }
+}
+
+/* ── What do they spell? ── */
+.letters-stage {
+  --tile: min(11vw, 3.25rem);
+  --gap: min(1.6vw, 0.5rem);
+  position: relative;
+  width: 100%;
+  height: min(21rem, 46vh);
+  margin: 1.5rem 0 1rem;
+}
+.letters-slot,
+.letters-tile {
+  position: absolute;
+  width: var(--tile);
+  height: var(--tile);
+  margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+}
+.letters-slot {
+  left: calc(50% + var(--col) * (var(--tile) + var(--gap)));
+  top: 88%;
+  border-radius: 22%;
+  border: 1.5px dashed rgba(245, 200, 66, 0.4);
+  background: rgba(245, 200, 66, 0.04);
+  transition: opacity 0.5s ease;
+}
+.letters-tile {
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition:
+    left 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.letters-tile--placed {
+  left: calc(50% + var(--col) * (var(--tile) + var(--gap)));
+  top: 88%;
+  cursor: default;
+}
+.letters-tile__float {
+  display: block;
+  animation: letters-drift 4.4s ease-in-out calc(var(--order) * -0.7s) infinite;
+}
+@keyframes letters-drift {
+  0%, 100% { transform: translateY(5px) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-7px) rotate(calc(var(--tilt, 0deg) * 0.4)); }
+}
+.letters-tile--placed .letters-tile__float {
+  animation: none;
+}
+.letters-tile__face {
+  width: var(--tile);
+  height: var(--tile);
+  font-size: calc(var(--tile) * 0.62);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+.letters-tile__float--hint .letters-tile__face {
+  animation: hint-glow 1.2s ease-in-out infinite;
+}
+@keyframes hint-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 200, 66, 0.5)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 18px rgba(255, 224, 130, 1)); transform: scale(1.14); }
+}
+/* Solved: the word rises to the middle and lights up, letter by letter */
+.letters-stage--lit .letters-slot {
+  opacity: 0;
+}
+.letters-stage--lit .letters-tile--placed {
+  top: 42%;
+}
+.letters-stage--lit .letters-tile__face {
+  animation: word-lights 3.2s ease-in-out calc(0.5s + var(--order) * 0.14s) infinite;
+}
+@keyframes word-lights {
+  0%, 60%, 100% { transform: none; filter: drop-shadow(0 0 8px rgba(245, 200, 66, 0.5)); }
+  18% { transform: translateY(-12px) scale(1.12); filter: drop-shadow(0 0 22px rgba(255, 224, 130, 1)); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   📊 US, WRAPPED — full-screen cards, played like stories
+   ═══════════════════════════════════════════════════════ */
+.wrap {
+  --ink: #fdf6f0;
+  --big: #f5c842;
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 100vh;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  color: var(--ink);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+@supports (min-height: 100svh) {
+  .wrap {
+    min-height: 100svh;
+  }
+}
+@media (min-width: 30rem) {
+  .wrap {
+    min-height: min(100vh, 54rem);
+    margin: auto 0;
+    border-radius: 1.75rem;
+  }
+}
+/* Hold to pause: everything freezes exactly where it is */
+.wrap--paused *,
+.wrap--paused *::before,
+.wrap--paused *::after {
+  animation-play-state: paused !important;
+}
+
+.wrap-bars {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  z-index: 20;
+  display: flex;
+  gap: 0.3rem;
+}
+.wrap-bar {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.wrap-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.wrap-bar > .wrap-bar__full {
+  transform: none;
+}
+.wrap-bar > .wrap-bar__now {
+  animation: wrap-fill 0s linear both;
+}
+@keyframes wrap-fill {
+  to { transform: scaleX(1); }
+}
+.wrap-hint {
+  position: absolute;
+  inset: auto 0 5rem;
+  z-index: 20;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  pointer-events: none;
+  animation: wrap-hint 0.8s ease 3.2s forwards;
+}
+@keyframes wrap-hint {
+  to { opacity: 0.65; }
+}
+
+/* A card sweeps in, with two big soft shapes drifting behind it */
+.wrap-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3.5rem 1.5rem 5rem;
+  text-align: center;
+  background: var(--card);
+  animation: wrap-card 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes wrap-card {
+  from { opacity: 0.2; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+.wrap-blob {
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  pointer-events: none;
+  border-radius: 47% 53% 62% 38% / 44% 58% 42% 56%;
+  background: var(--blob);
+  opacity: 0.5;
+  animation: wrap-blob 17s linear infinite;
+}
+.wrap-blob--a { left: -12rem; top: -10rem; }
+.wrap-blob--b { right: -13rem; bottom: -11rem; animation-duration: 23s; animation-direction: reverse; }
+@keyframes wrap-blob {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.12); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+.wrap--night { --card: linear-gradient(165deg, #3a1230, #100a10 75%); --blob: linear-gradient(130deg, #7d2350, #f5c84255); }
+.wrap--rose { --card: linear-gradient(165deg, #c2334f, #6b1233); --blob: linear-gradient(130deg, #ff8fab, #e0506e); --big: #ffe9a8; }
+.wrap--moon { --card: linear-gradient(180deg, #0a1030, #231640 85%); --blob: radial-gradient(circle, #3a3a86aa, transparent 70%); --big: #fff2c9; }
+.wrap--lilac { --card: linear-gradient(165deg, #d3aef2, #9c6bd0); --blob: linear-gradient(130deg, #f2d8ff, #ffb3cf); --ink: #2b1038; --big: #4a1263; }
+.wrap--plum { --card: linear-gradient(165deg, #4a1238, #1b0716); --blob: linear-gradient(130deg, #8a1f56, #f2a0b044); }
+.wrap--snap { --card: linear-gradient(165deg, #fff45c, #ffd92e); --blob: linear-gradient(130deg, #fffbc4, #ffc21a); --ink: #2a1a05; --big: #2a1a05; }
+.wrap--blush { --card: linear-gradient(165deg, #ffc2d1, #ff8fab); --blob: linear-gradient(130deg, #ffe3ea, #ff6f93); --ink: #4b0f24; --big: #a3123c; }
+.wrap--ember { --card: linear-gradient(165deg, #7c0f24, #22040c); --blob: linear-gradient(130deg, #e0303f, #ff9a4d55); --big: #ffd479; }
+
+/* The build-up, the big moment, the line after */
+.wrap-before {
+  max-width: 20rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 700;
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+.wrap-after {
+  max-width: 19rem;
+  margin-top: 1.75rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.wrap-slam {
+  animation: title-slam 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.wrap-huge,
+.wrap-big,
+.wrap-title,
+.wrap-number,
+.wrap-infinity {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: var(--big);
+}
+.wrap-huge { font-size: clamp(3.2rem, 16vw, 5rem); line-height: 1; font-style: italic; }
+.wrap-big { font-size: clamp(2.5rem, 12vw, 3.6rem); line-height: 1.05; }
+.wrap-title { font-size: clamp(1.9rem, 8.6vw, 2.5rem); line-height: 1.1; animation: rise-in 0.9s ease 0.5s both; }
+.wrap-number { font-size: clamp(6.5rem, 34vw, 9.5rem); line-height: 0.95; font-variant-numeric: lining-nums tabular-nums; }
+.wrap-number--mid { font-size: clamp(3.4rem, 17vw, 5rem); }
+.wrap-infinity { font-size: 12rem; line-height: 0.8; text-shadow: 0 0 40px rgba(255, 200, 100, 0.6); }
+.wrap-unit { margin-top: 0.35rem; font-size: 1.35rem; font-weight: 700; }
+.wrap-chip {
+  width: fit-content;
+  margin: 1.1rem auto 0;
+  padding: 0.45rem 1.1rem;
+  border-radius: 99px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The full moon of that night, rising */
+.wrap-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+.wrap-moon {
+  position: relative;
+  width: 10.5rem;
+  height: 10.5rem;
+  margin-bottom: 1.75rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 34%, rgba(190, 170, 130, 0.5) 0 9%, transparent 10%),
+    radial-gradient(circle at 61% 26%, rgba(190, 170, 130, 0.38) 0 6%, transparent 7%),
+    radial-gradient(circle at 68% 60%, rgba(190, 170, 130, 0.45) 0 12%, transparent 13%),
+    radial-gradient(circle at 40% 70%, rgba(190, 170, 130, 0.38) 0 8%, transparent 9%),
+    radial-gradient(circle at 20% 58%, rgba(190, 170, 130, 0.3) 0 5%, transparent 6%),
+    radial-gradient(circle at 38% 34%, #fffdf0, #f7e6b4 62%, #d9bd7c);
+  box-shadow:
+    0 0 40px rgba(255, 240, 190, 0.65),
+    0 0 110px rgba(255, 226, 150, 0.4);
+  animation: moon-rise 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+@keyframes moon-rise {
+  from { opacity: 0; transform: translateY(45vh) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Polaroids tumbling behind the pics card */
+.wrap-polaroids span {
+  position: absolute;
+  top: -9rem;
+  left: calc(4% + var(--i) * 16%);
+  width: 4.6rem;
+  height: 5.6rem;
+  border: 0.4rem solid #fff;
+  border-bottom-width: 1.25rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(140deg, #f2a0b0, #f5c842);
+  opacity: 0.45;
+  animation: polaroid-fall 6.5s linear calc(var(--i) * -1.9s) infinite;
+}
+@keyframes polaroid-fall {
+  from { transform: translateY(0) rotate(calc(var(--i) * 25deg - 60deg)); }
+  to { transform: translateY(calc(100vh + 12rem)) rotate(calc(var(--i) * 25deg + 70deg)); }
+}
+
+/* Top 5 */
+.wrap-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.09);
+  animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-2.5rem); }
+  to { opacity: 1; transform: none; }
+}
+.wrap-row__n {
+  width: 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--big);
+}
+.wrap-row--first {
+  padding: 0.95rem 0.9rem;
+  font-size: 1.15rem;
+  color: #3a1030;
+  background: linear-gradient(120deg, #fff0b5, #f5c842);
+  animation-name: row-first;
+}
+.wrap-row--first .wrap-row__n {
+  color: #a3123c;
+  font-size: 2.1rem;
+}
+@keyframes row-first {
+  from { opacity: 0; transform: scale(1.5); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.wrap-ghost {
+  font-size: 7rem;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  animation:
+    rise-in 0.9s ease 1.2s both,
+    ghost-float 3s ease-in-out 2.1s infinite;
+}
+@keyframes ghost-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+
+.wrap-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 8.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--big);
+  animation: name-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes name-in {
+  from { opacity: 0; transform: translateX(2.5rem); }
+  to { opacity: var(--fade, 1); transform: none; }
+}
+.wrap-name__n {
+  width: 1.4rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.wrap-glitch {
+  animation: wrap-glitch 0.16s linear infinite;
+}
+@keyframes wrap-glitch {
+  0%, 100% { transform: translate(0, 0) skewX(0); text-shadow: 3px 0 #ff4d6d, -3px 0 #7fd1ff; }
+  33% { transform: translate(-5px, 3px) skewX(-7deg); text-shadow: -4px 0 #ff4d6d, 4px 0 #7fd1ff; }
+  66% { transform: translate(5px, -3px) skewX(6deg); text-shadow: 5px 0 #ff4d6d, -2px 0 #7fd1ff; }
+}
+
+/* The last card: everything at once, ready for a screenshot */
+.wrap-summary {
+  position: relative;
+  width: 100%;
+  max-width: 19.5rem;
+  padding: 1.4rem 1.4rem 1.1rem;
+  border-radius: 1.4rem;
+  color: #100a10;
+  background: linear-gradient(150deg, #fff6dc, #ffd9e2 60%, #ffc2d1);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+  animation: card-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* ═══════════════════════════════════════════════════════
+   🤲 FIND MY NAME IN UR MEHNDI
+   ═══════════════════════════════════════════════════════ */
+.mehndi-stage {
+  position: relative;
+  flex-shrink: 0;
+  height: min(60vh, 100vh - 21.5rem, 36rem, 149vw - 4rem);
+  min-height: 17rem;
+  aspect-ratio: 400 / 596; /* same shape as the drawing in mehndiArt.js */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+@supports (height: 1svh) {
+  .mehndi-stage {
+    height: min(60svh, 100svh - 21.5rem, 36rem, 149vw - 4rem);
+  }
+}
+.mehndi-stage--search {
+  cursor: pointer;
+  touch-action: none; /* sliding the glass must never turn into a scroll */
+}
+.mehndi-hand {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 1.6s cubic-bezier(0.5, 0, 0.2, 1),
+    filter 1.4s ease;
+}
+.mehndi-hand--waiting {
+  filter: brightness(0.55);
+}
+/* Found it: the camera pushes in on the name */
+.mehndi-hand--close {
+  transform: scale(2.1);
+}
+/* The words stay readable while the hand fills the screen */
+.mehndi-words {
+  position: relative;
+  z-index: 10;
+}
+.mehndi-words::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -6rem -50vw -3.5rem;
+  pointer-events: none;
+  background: linear-gradient(rgba(16, 10, 16, 0.96) 62%, transparent);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.9s; /* leaves once the hand is back in place */
+}
+.mehndi-words--over::before {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.mehndi-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The stain slowly darkens from orange to deep maroon */
+.mehndi-dark,
+.mehndi-fresh {
+  transition: opacity 4s ease;
+}
+.mehndi-gold {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #7a3b00) drop-shadow(0 0 5px rgba(255, 200, 60, 0.95));
+  transition: opacity 0.8s ease;
+}
+.mehndi-gold--on {
+  opacity: 1;
+}
+
+/* The magnifying glass */
+.lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  width: 128px; /* same as LENS in MehndiScreen.jsx */
+  height: 128px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+.lens--on {
+  opacity: 1;
+  visibility: visible;
+}
+.lens__body {
+  position: absolute;
+  inset: 0;
+}
+.lens__wiggle {
+  animation: lens-wiggle 2.6s ease-in-out 0.6s infinite;
+}
+@keyframes lens-wiggle {
+  0%, 55%, 100% { transform: none; }
+  12% { transform: translate(-20px, -12px) rotate(-7deg); }
+  30% { transform: translate(9px, 7px) rotate(5deg); }
+}
+.lens__handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 62px;
+  margin-left: -7.5px;
+  border-radius: 4px 4px 9px 9px;
+  background: linear-gradient(90deg, #5b2c0e, #b86f2f 45%, #5b2c0e);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.5);
+  transform-origin: 50% 0;
+  transform: rotate(-34deg) translateY(62px);
+}
+.lens__glass {
+  position: absolute;
+  inset: 4px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #2a1822;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+/* Light catching the top of the glass */
+.lens__shine {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34), transparent 34%);
+}
+.lens__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.lens__rim,
+.lens__progress {
+  fill: none;
+}
+.lens__rim {
+  stroke: #b98a35;
+  stroke-width: 5.5;
+}
+.lens__progress {
+  stroke: #fff0b0;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+.heat-bar {
+  width: 9rem;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(232, 213, 196, 0.15);
+}
+.heat-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9ec9e8, #f5c842 45%, #ff5a5a);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+/* ═══════════════════════════════════════════════════════
+   💍 AEKI BEKI — the ring in the thali of milk
+   ═══════════════════════════════════════════════════════ */
+.bowl {
+  position: relative;
+  flex-shrink: 0;
+  width: min(19.5rem, 84vw, 44vh);
+  aspect-ratio: 1;
+}
+.bowl__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none; /* stirring must never turn into a scroll */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.55);
+}
+.bowl__hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: fade-only 0.6s ease both;
+}
+.bowl__hand-icon {
+  position: absolute;
+  left: -1.1rem;
+  top: -0.6rem;
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 6px 6px rgba(60, 20, 20, 0.45));
+}
+.bowl__hand-name {
+  position: absolute;
+  left: 0;
+  top: 1.75rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fdf6f0;
+  background: rgba(75, 15, 36, 0.8);
+  transform: translateX(-50%);
+}
+.bowl__drop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.6rem;
+  height: 4.2rem;
+  margin: -2.1rem 0 0 -1.8rem;
+  animation: ring-drop 0.85s cubic-bezier(0.55, 0, 0.9, 0.6) both;
+}
+@keyframes ring-drop {
+  0% { opacity: 0; transform: translateY(-13rem) scale(1.5) rotate(-30deg); }
+  20% { opacity: 1; }
+  74% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(6px) scale(0.5); }
+}
+.bowl__round {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 10, 16, 0.86) 30%, rgba(16, 10, 16, 0.3) 72%, transparent);
+  animation: round-card 1.9s ease 0.75s both;
+}
+@keyframes round-card {
+  0% { opacity: 0; transform: scale(1.25); }
+  18%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+.bowl__prize {
+  width: 8rem;
+  height: 9.3rem;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 26px rgba(255, 220, 120, 0.8));
+  animation: ring-rise 1.2s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+@keyframes ring-rise {
+  from { opacity: 0; transform: translateY(2.5rem) scale(0.2) rotate(-50deg); }
+  to { opacity: 1; transform: none; }
+}
+.bowl__crown {
+  position: absolute;
+  left: 50%;
+  top: -0.6rem;
+  z-index: 20;
+  font-size: 3.6rem;
+  line-height: 1;
+  animation: crown-land 1.1s cubic-bezier(0.22, 1.4, 0.36, 1) 0.3s both;
+}
+@keyframes crown-land {
+  from { opacity: 0; transform: translate(-50%, -7rem) rotate(-25deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
+}
+.bowl__toast {
+  position: absolute;
+  left: 50%;
+  bottom: -0.4rem;
+  z-index: 30;
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #100a10;
+  background: #f5c842;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  animation: toast 1.7s ease both;
+}
+.bowl__toast--mine {
+  bottom: auto;
+  top: -0.4rem;
+  color: #fdf6f0;
+  background: #a3123c;
+}
+@keyframes toast {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+  12%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -8px); }
+}
+
 /* Kindly respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1294,6 +2189,10 @@ button,
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  /* The falling photos can't fall, so leave them out */
+  .wrap-polaroids {
+    display: none;
   }
   /* Credits can't roll — just show them all */
   .credits-roll {

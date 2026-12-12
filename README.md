@@ -5,7 +5,8 @@ A beautiful, minimal, deeply romantic single-page birthday website — built wit
 
 The experience plays like a little movie 🎬 — opening titles ("soham presents…"),
 film grain, cinema bars, and a chapter title card before every scene. It flows
-through ten full-screen moments:
+through fourteen full-screen moments. Seven **golden letters** ✨ are hidden along
+the way (more on those below):
 
 1. **Secret Gate** 🔐 – a playful question only she can answer unlocks the site.
 2. **Countdown** – a live timer ticking down to the birthday; the final ten
@@ -22,17 +23,29 @@ through ten full-screen moments:
 5. **How Well Do U Know Us?** 🤓 – a lil pop quiz about the two of you. Right
    answers glow gold and pop hearts; wrong ones get a sweet line ("wrong — but ur
    still perfect 💛"). Then her score and a loving verdict.
-6. **Personal Message** – a sealed envelope she opens herself; then your love letter
+6. **Us, Wrapped** 📊 – your year in numbers, played like stories: days of us, the
+   full moon on the night you first talked, pics, top 5 moments… Tap for the next
+   card, tap the left side to go back, hold to pause. It ends on a lil summary
+   card made for a screenshot.
+7. **Personal Message** – a sealed envelope she opens herself; then your love letter
    writes itself out, phrase by phrase, in elegant italics.
-7. **Reasons I Love You** – reasons she reveals one by one, straight from your heart.
-8. **My Promises** 💍 – a sacred fire appears and she takes the **7 pheras** with
+8. **Reasons I Love You** – reasons she reveals one by one, straight from your heart.
+9. **Give Me Ur Hand** 🤲 – bridal mehndi draws itself on her palm, and your name is
+   hidden inside the design. She slides a magnifying glass over it while the words
+   go from *thandu* to *garam*. Once she finds it, the mehndi darkens.
+10. **My Promises** 💍 – a sacred fire appears and she takes the **7 pheras** with
    you, one tap at a time, revealing the saat vachan (wedding vows) one by one.
    Then a big heart she **presses and holds** 💓 — her phone buzzes in a lub-dub
    heartbeat that races faster the longer she holds (Android only; iPhones just
    see the pulse).
-9. **One Lil Secret** 🎁 – a golden **scratch card** she rubs with her finger;
+11. **Aeki Beki** 😏 – the game after the wedding: a ring is hidden in a bowl of rose
+   milk, and she has to find it before your hand does. Best of three… and the last
+   round is always hers 👑.
+12. **One Lil Secret** 🎁 – a golden **scratch card** she rubs with her finger;
    underneath is where her **real gift** is hiding in the real world.
-10. **Grand Finale** – a full-screen favourite photo with a slow zoom, fireworks that
+13. **Seven Golden Letters** ✨ – all 7 letters float up and she puts them in order
+    to spell the secret word.
+14. **Grand Finale** – a full-screen favourite photo with a slow zoom, fireworks that
     burst into **glowing hearts** and spell out **"I Love You"** (on loop), a confetti
     burst, rolling end credits, an optional voice note, and "Replay our day".
 
@@ -50,6 +63,11 @@ through ten full-screen moments:
 | Your love letter | `src/components/MessageScreen.jsx` → `MESSAGE` |
 | "Reasons I love you" | `src/reasons.js` |
 | My promises — the 7 pheras / saat vachan 🔥 | `src/vows.js` |
+| The 7 golden letters: the word + every line ✨ | `src/letters.js` |
+| "Us, wrapped" numbers, moments n cards 📊 | `src/wrapped.js` |
+| The mehndi game: the hidden name + words 🤲 | `src/mehndi.js` |
+| Aeki beki: every line of the game 😏 | `src/aekibeki.js` |
+| What WhatsApp shows when the link is sent 🤫 | `index.html` (+ `public/preview.jpg`) |
 | Where her real gift is hiding 🎁 | `src/gift.js` (clue, note, optional hint photo) |
 | Chapter title cards 🎬 | `src/App.jsx` → `OPENING` / `CHAPTERS` |
 | Final photo, fireworks words + voice note | `src/finale.js` (+ optional audio in `public/audio/`) |
@@ -72,6 +90,27 @@ If she denies the mic (or it fails), the classic tap button still works.
 Her song waits until the candles are out, so the speaker can't "blow" them for her.
 Note: the microphone needs **HTTPS** (GitHub Pages is HTTPS, and `npm run dev`
 on localhost also counts as secure — so both are fine).
+
+### The 7 golden letters ✨
+
+A golden letter hides in seven of the chapters (the cake, a photo, the wrapped
+card, the love letter, her palm, the milk bowl, the scratch card). Each one she taps
+flies into the tray in the corner. If she walks past one, it's handed to her anyway,
+so she always has all 7 at the end. The word is `SECRET_WORD` in `src/letters.js`
+(it must have exactly 7 letters).
+
+### "Us, wrapped" numbers 📊
+
+The days, hours and full moons count themselves from `TOGETHER_SINCE`. The number
+of pics and videos you type in yourself. To add your Snapchat streak, set
+`SNAP_STREAK` and the date you looked at it (`SNAP_STREAK_CHECKED_ON`); it keeps
+counting up from there. Leave it at `0` to hide that line.
+
+### If her phone reloads the page 🔖
+
+She gets a "welcome backkk" card and carries on from the same chapter with her
+letters kept (saved only on her phone, for a day). To start fresh while testing, tap
+"or start from the very beginning" on that card.
 
 ### Adding photos
 
@@ -97,11 +136,15 @@ npm install      # install dependencies (first time only)
 npm run dev      # preview locally at the URL it prints
 ```
 
+While `npm run dev` is running, add `?scene=` to the address to jump straight to a
+scene: `celebration`, `gallery`, `quiz`, `wrapped`, `message`, `reasons`, `mehndi`,
+`promises`, `aekibeki`, `gift`, `letters` or `finale`. (It does nothing on the live site.)
+
 ## 🌐 Deploy to GitHub Pages
 
 1. Create a GitHub repo named **`aeshu_birthday`** and push this project to it.
    (If you name the repo something else, update `base` in `vite.config.js`
-   and the paths in `src/photos.js` to match.)
+   the paths in `src/photos.js`, and the preview addresses in `index.html` to match.)
 2. Deploy:
    ```bash
    npm run deploy   # builds and publishes to the gh-pages branch

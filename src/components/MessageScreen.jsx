@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import CineText from './CineText.jsx';
+import { HiddenLetter } from './LetterHunt.jsx';
 
 // ─────────────────────────────────────────────────────
 // The love letter 💌 — played in three beats:
@@ -175,7 +176,7 @@ export default function MessageScreen({ onNext }) {
         <div
           ref={letterRef}
           onClick={revealAll}
-          className={`cine-rise rounded-2xl border border-blush/15 bg-white/[0.04] px-5 py-6 text-left backdrop-blur-sm sm:px-9 sm:py-8 ${
+          className={`cine-rise relative rounded-2xl border border-blush/15 bg-white/[0.04] px-5 py-6 text-left backdrop-blur-sm sm:px-9 sm:py-8 ${
             done ? '' : 'cursor-pointer'
           }`}
           style={{ animationDelay: '0.6s' }}
@@ -198,6 +199,9 @@ export default function MessageScreen({ onNext }) {
               </p>
             ))}
           {shown === 0 && <span className="type-caret">|</span>}
+
+          {/* ✨ Sealed into the corner of the letter */}
+          {done && <HiddenLetter spot="message" className="-bottom-5 -right-3" delay={1} />}
         </div>
 
         {/* Tiny hint while it writes itself */}

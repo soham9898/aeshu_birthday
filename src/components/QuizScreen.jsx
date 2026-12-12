@@ -126,7 +126,7 @@ export default function QuizScreen({ onNext }) {
           onClick={onNext}
           className="animate-soft-glow rounded-full border border-gold/40 bg-gold/10 px-7 py-3 font-sans text-base font-semibold text-gold active:scale-95"
         >
-          a letter, just for u 💌 →
+          us, in numbers 📊 →
         </button>
       </section>
     );
@@ -267,7 +267,7 @@ export default function QuizScreen({ onNext }) {
                 onClick={onNext}
                 className="animate-soft-glow rounded-full border border-gold/40 bg-gold/10 px-7 py-3 font-sans text-base font-semibold tracking-wide text-gold transition-transform duration-300 hover:scale-105 hover:bg-gold/20 active:scale-95"
               >
-                now… a letter, just for u 💌 →
+                now… us, in numbers 📊 →
               </button>
             </div>
           </div>

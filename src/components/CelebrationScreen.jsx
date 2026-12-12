@@ -1,6 +1,7 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { primeMusic, startMusic } from './MusicPlayer.jsx';
 import CineText from './CineText.jsx';
+import { HiddenLetter } from './LetterHunt.jsx';
 
 // ─────────────────────────────────────────────────────
 // The celebration 🎂 — played like a movie scene:
@@ -410,6 +411,11 @@ export default function CelebrationScreen({ onNext }) {
                   </span>
                 ))}
               </div>
+            )}
+
+            {/* ✨ The first golden letter floats up out of the smoke */}
+            {blown && (
+              <HiddenLetter spot="celebration" className="-top-7 left-1/2 ml-12" delay={3} />
             )}
 
             {/* Number candles (her age) — the flames bend with her breath,

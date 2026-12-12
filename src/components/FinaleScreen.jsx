@@ -1,7 +1,8 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { favoritePhoto, finaleHeading, voiceNote } from '../finale.js';
 import CineText from './CineText.jsx';
 import Fireworks from './Fireworks.jsx';
+import { duckMusic } from './MusicPlayer.jsx';
 
 // ─────────────────────────────────────────────────────
 // The grand finale 🎬 — the last scene of the movie:
@@ -52,6 +53,13 @@ export default function FinaleScreen({ onReplay }) {
       })),
     []
   );
+
+  // Her song goes quiet while your voice plays, n comes back after.
+  // (Also if she leaves this scene halfway through.)
+  useEffect(() => {
+    duckMusic(playing);
+  }, [playing]);
+  useEffect(() => () => duckMusic(false), []);
 
   const toggleAudio = () => {
     const a = audioRef.current;
@@ -165,7 +173,10 @@ export default function FinaleScreen({ onReplay }) {
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onEnded={() => setPlaying(false)}
-                onError={() => setAudioOk(false)}
+                onError={() => {
+                  setAudioOk(false);
+                  setPlaying(false);
+                }}
               />
               <button
                 onClick={toggleAudio}
